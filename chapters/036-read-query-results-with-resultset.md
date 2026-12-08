@@ -85,9 +85,7 @@ For getString and object-returning getters, the result is generally null when th
 Close ResultSet and Statement when finished. Try-with-resources closes them in reverse declaration order:
 
 ~~~java
-try (PreparedStatement statement = connection.prepareStatement(
-        "SELECT member_id, full_name FROM member WHERE active = ?");
-     ) {
+try (PreparedStatement statement = connection.prepareStatement("SELECT member_id, full_name FROM member WHERE active = ?")) {
     statement.setBoolean(1, true);
     try (ResultSet rows = statement.executeQuery()) {
         while (rows.next()) {
